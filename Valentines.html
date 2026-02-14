@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2f2f2f;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            gap: 40px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            opacity: 1;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .container.hidden {
+            display: none;
+            opacity: 0;
+        }
+
+        .question-container {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .result-container {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        video {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+        }
+
+        .question {
+            font-size: 2.5rem;
+            text-align: center;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .result-container h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            animation: heartBeat 0.6s ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Heart Loader CSS */
+        .loader-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 100px;
+            gap: 10px;
+        }
+
+        .heart-loader {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            animation: heartPulse 1.2s ease-in-out infinite;
+            border-radius: 50%;
+        }
+
+        .heart-loader:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .heart-loader:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .heart-loader:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% {
+                transform: scaleY(0.6);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        /* Heart SVG Animation */
+        .heart-animation {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            clip-path: polygon(50% 100%, 25% 75%, 0% 50%, 0% 35%, 20% 15%, 50% 0%, 80% 15%, 100% 35%, 100% 50%, 75% 75%);
+            animation: heartFloat 3s ease-in-out infinite;
+        }
+
+        .heart:nth-child(1) {
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            left: 25%;
+            animation-delay: 0.3s;
+        }
+
+        .heart:nth-child(3) {
+            left: 75%;
+            animation-delay: 0.6s;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                bottom: -20px;
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100px;
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .question {
+                font-size: 1.8rem;
+            }
+
+            .result-container h2 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .button-container {
+                gap: 15px;
+            }
+
+            video {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .question {
+                font-size: 1.5rem;
+            }
+
+            .result-container h2 {
+                font-size: 1.6rem;
+            }
+
+            .btn {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+
+            .button-container {
+                gap: 10px;
+            }
+
+            .main-wrapper {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Question Container -->
+        <div class="question-container container" id="questionContainer">
+            <video src="vid1.mp4" loop autoplay muted></video>
+            <h2 class="question">Do you love me?</h2>
+            <div class="button-container">
+                <button class="btn yes-btn" id="yesBtn">Yes</button>
+                <button class="btn no-btn" id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Result Container -->
+        <div class="result-container container hidden" id="resultContainer">
+            <video src="vid2.mp4" autoplay loop muted></video>
+            <h2>I knew it 😍!</h2>
+        </div>
+
+        <!-- Heart Loader -->
+        <div class="loader-container">
+            <div class="heart-loader"></div>
+            <div class="heart-loader"></div>
+            <div class="heart-loader"></div>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+
+        // Yes button click event
+        yesBtn.addEventListener('click', function() {
+            questionContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+        });
+
+        // No button click event - move button randomly
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveButton();
+        });
+
+        noBtn.addEventListener('mouseenter', function() {
+            // Also move on hover for extra playfulness on desktop
+            if (window.innerWidth > 768) {
+                moveButton();
+            }
+        });
+
+        function moveButton() {
+            const buttonContainer = document.querySelector('.button-container');
+            const containerRect = buttonContainer.getBoundingClientRect();
+            
+            const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '9999';
+        }
+    </script>
+</body>
+</html>
